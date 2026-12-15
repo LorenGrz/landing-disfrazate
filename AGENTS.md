@@ -68,9 +68,13 @@ node <skill>/scripts/gate.mjs out/index.html --root out                         
 ```
 
 `<skill>` es la carpeta del skill (`~/.claude/skills/design-taste-frontend`). Los waivers van en
-`.taste-skill/waivers.json` con su motivo. Capturas: `node <skill>/scripts/shoot.mjs --url
-out/index.html --root out --w 1440 --out .taste-skill/shots/1440.png --profile .taste-skill/chrome-shoot`
-(y `--w 390`).
+`.taste-skill/waivers.json` con su motivo. El gate pasó (2026-12-15, ronda 2) con dos, los dos por
+el diagrama del kit en `#pasos`, que no se puede editar:
+
+- `cut-text` en `dg-node--tile:nth-of-type(1)`: diagram.css dibuja el texto debajo del tile, fuera
+  de su caja; se ve entero.
+- `scroll-reveal` en `div.frame.frame--split > div.dg`: el diagrama está quieto (`data-dg-still`) y
+  diagram.js pinta ese cuadro la primera vez que entra en pantalla.
 
 ## Última revisión
 
