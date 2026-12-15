@@ -9,3 +9,10 @@ out/
 *.key
 *.log
 .DS_Store
+
+# taste-skill work files (gate state, screenshots)
+.taste-skill/
+shots/
+
+# editors
+.vscode/

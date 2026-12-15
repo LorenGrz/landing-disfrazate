@@ -1,0 +1,64 @@
+/* Page CSS (taste system.md): only what sits inside a visual and the kit lacks. Everything else is
+   the kit's system.css, cards.css, layout.css and motion.css, loaded before this file. */
+
+/* the client's wordmark (components/Logo.tsx): an SVG in the ink, larger in the dark footer */
+.wordmark { display: block; height: 24px; width: auto; }
+.footer .nav__logo .wordmark { height: 40px; }
+@media (max-width: 639px) { .wordmark { height: 20px; } .footer .nav__logo .wordmark { height: 30px; } }
+@media (max-width: 359px) { .nav .wordmark { height: 16px; } }
+
+/* the hero's secondary button keeps the landing's own "code" glyph (Material Symbols) */
+.btn .material-symbols-outlined { font-size: 20px; line-height: 1; font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
+
+/* #catalogo: the head row over the one [data-visual] frame, and the app's screenshots on their grounds */
+.head-row { margin-bottom: var(--head-gap); }
+.frame--shot { padding: 0; }
+.shot-slot { --w: 82%; }
+.shot-slot--corner { --ax: 56px; --ay: 56px; width: 760px; }
+.shot { display: block; width: 100%; height: auto; max-width: none; border-radius: 12px; border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); }
+#catalogo .shot-slot:not(.shot-slot--corner) { right: auto; width: var(--w); }
+@media (max-width: 639px) {
+  #catalogo .shot-slot:not(.shot-slot--corner) { right: var(--ax-sm, 16px); width: auto; }
+  .shot-slot--corner { width: auto; }
+  /* stacked, the catalogue frame keeps its own height instead of the share the group leaves it */
+  #catalogo .frame--shot.fill { flex: none; aspect-ratio: 4 / 3; }
+}
+/* every h3 of the page in one size: the FAQ's (t-lead, the text face) */
+#catalogo h3 { font: 500 var(--t-lead)/1.3 var(--font-text); letter-spacing: 0; }
+
+/* #galeria: three photographs from the app at 4:5, side by side; on a phone the first takes the row */
+.gallery > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-img, 16px); align-self: start; }
+@media (min-width: 640px) and (max-width: 1023px) { .gallery > img { grid-column: auto / span 4; } }
+@media (max-width: 639px) {
+  #galeria .gallery > img { grid-column: auto / span 6; }
+  #galeria .gallery > img:first-child { grid-column: 1 / -1; aspect-ratio: 1; }
+}
+
+/* #pasos: the four steps as numbered rows beside the diagram */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
+.steps > li { display: grid; gap: var(--s-2); }
+.steps h3 { display: flex; align-items: center; gap: var(--s-3); font: 500 var(--t-lead)/1.3 var(--font-text); letter-spacing: 0; }
+.steps p { margin: 0; }
+/* the diagram's frame keeps its own height (the diagram fills it): never stretched past what it draws */
+#pasos > .wrap > .frame { --ratio: 92%; align-self: start; }
+/* on a phone #pasos is two screens: the steps spread down the first, the diagram fills the second */
+@media (max-width: 639px) {
+  #pasos > .wrap > .frame { --ratio: 125%; align-self: stretch; }
+  #pasos > .wrap > .span-5 { display: flex; flex-direction: column; }
+  #pasos .steps { flex: 1 1 auto; align-content: space-between; }
+}
+
+/* #fotos on a phone: the statement at the top of the screen, its line and link at the foot */
+@media (max-width: 639px) { #fotos .mo-gt__row { margin-top: auto; } }
+
+/* #stack: the project's tools as real marks over their names */
+.tools-frame { padding: var(--s-7); }
+.tools-frame::before { display: none; }
+.tools { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-7) var(--s-5); align-content: start; justify-items: start; }
+.tools__item { display: grid; gap: var(--s-3); justify-items: start; }
+@media (max-width: 1023px) { .tools-frame { padding: var(--s-5); } .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); } }
+
+/* the footer's two link columns end on the container's right line at every width */
+@media (max-width: 1023px) { .footer .grid > .footer__col.span-4 { grid-column: auto / span 6; } }
+/* on a phone the closing and the footer fit one screen */
+@media (max-width: 639px) { .footer .footer__legal { margin-top: var(--s-5); } }
