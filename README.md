@@ -11,8 +11,8 @@ y muestra fotos generadas y capturas.
 ## Stack
 
 - Next.js 16 (App Router, `output: 'export'`)
-- Tailwind CSS
 - TypeScript
+- El kit de [taste-skill](AGENTS.md#diseño-taste-skill-25) (CSS y JS planos en `public/assets`)
 
 ## Desarrollo local
 
