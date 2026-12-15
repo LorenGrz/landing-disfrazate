@@ -37,9 +37,14 @@ Rediseño hecho con el skill `design-taste-frontend` el 2026-12-15. Tipo **softw
   `footer-dark`, cierre `close-type`, ritmo `space`, botones `arrow`, lit ground `sage`.
 - Efecto: `gradient-mesh` detrás de la captura del catálogo (el único `[data-visual]`).
 - Momento: `giant-type-pass` en `#fotos` (la foto del carpincho pasa por las letras al scrollear).
-- Secciones: hero, `#catalogo` (2 pantallas: catálogo y buscador), `#fotos`, `#galeria`, `#pasos`
-  (diagrama de carriles), `#stack` (decisiones + íconos reales), footer.
-- Cada sección mide una o dos pantallas (`--h`/`.g2`); no agregar contenido sin rehacer las alturas.
+- Secciones: hero, `#catalogo` (2 pantallas: catálogo y buscador), `#fotos` (el carpincho),
+  `#galeria` (choripán, gaucho y wifi caído), `#pasos` (diagrama de carriles), `#stack` (decisiones +
+  íconos reales), footer.
+- Cada sección mide una o dos pantallas (`--h`/`.g2`; `.g2m` solo en el teléfono: `#pasos` y
+  `#stack`); no agregar contenido sin rehacer las alturas.
+- Cada foto tiene una copia de 480 px (`*-480.jpg`) y cada captura una de 800 px (`*-800.jpg`) para
+  el `srcset` del teléfono. Si cambia una foto, regenerar su copia
+  (`magick x.jpg -resize 480x -strip -quality 78 x-480.jpg`).
 - Sin pies de foto: lo que decían quedó en los `alt` y en los títulos.
 - Las fotos de `public/` (`choripan`, `carpincho`, `astronauta`, `gaucho`, `wifi-caido`) son de
   Lorenzo, generadas con la app el 2026-10-30. Las capturas `app-home.png` y `app-catalogo.png` son
