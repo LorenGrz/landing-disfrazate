@@ -12,12 +12,15 @@ import Icon from '@/components/Icon';
 import Logo from '@/components/Logo';
 import { APP, asset, EMAIL, PORTFOLIO, REPO } from '@/lib/site';
 
+// Each photograph has a 480px copy (`-480.jpg`) for phones and small frames.
 const PHOTOS = [
-  { file: 'choripan.jpg', alt: 'Lorenzo disfrazado de choripán en un asado de domingo' },
-  { file: 'carpincho.jpg', alt: 'Lorenzo disfrazado de carpincho en el subte en hora pico' },
-  { file: 'gaucho.jpg', alt: 'Lorenzo disfrazado de gaucho en una escena de llanto de telenovela' },
-  { file: 'wifi-caido.jpg', alt: 'Lorenzo disfrazado de wifi caído en el sillón del dentista' },
+  { name: 'choripan', alt: 'Lorenzo disfrazado de choripán en un asado de domingo' },
+  { name: 'gaucho', alt: 'Lorenzo disfrazado de gaucho en una escena de llanto de telenovela' },
+  { name: 'wifi-caido', alt: 'Lorenzo disfrazado de wifi caído en el sillón del dentista' },
 ];
+
+const photoSrcSet = (name: string): string => `${asset(`${name}-480.jpg`)} 480w, ${asset(`${name}.jpg`)} 768w`;
+const shotSrcSet = (name: string): string => `${asset(`${name}-800.jpg`)} 800w, ${asset(`${name}.png`)} 1440w`;
 
 const STEPS = [
   {
@@ -40,12 +43,12 @@ const STEPS = [
 
 const DECISIONS = [
   {
-    title: 'GPU a demanda',
-    text: 'El modelo corre en un endpoint de SageMaker que cobra por hora: se prende antes del evento y se apaga al terminar, con un runbook y una prueba de humo contra producción.',
+    title: 'La GPU de la app, a demanda',
+    text: 'El endpoint de SageMaker cobra por hora: se prende antes del evento y se apaga al terminar, con un runbook y una prueba de humo contra producción.',
   },
   {
     title: 'Fotos con consentimiento',
-    text: 'Las fotos solo se guardan si aceptás los términos, van a un bucket privado y se borran a los 30 días del evento.',
+    text: 'Solo se guardan si aceptás los términos, van a un bucket privado y se borran a los 30 días del evento.',
   },
 ];
 
@@ -65,19 +68,20 @@ const STACK = [
 ];
 
 // The diagram card of #pasos (assets/diagrams, layout "lanes"): one photograph, one model, four scenes.
+// One-word captions: on a phone a lane's tile is about 44px wide and a longer caption runs past it.
 const PIPELINE = JSON.stringify({
   layout: 'lanes',
   curve: 'curve',
   alt: 'Tu foto entra a FLUX.2 klein 4B, que genera cuatro escenas en paralelo y devuelve cuatro fotos.',
-  input: { label: 'Tu foto', icon: 'ui:camera', meta: 'de frente' },
+  input: { label: 'Foto', icon: 'ui:camera' },
   core: { label: 'FLUX.2 klein 4B', icon: 'ui:cpu' },
   lanes: [
-    { label: 'Escena 1', icon: 'ui:image', done: true },
-    { label: 'Escena 2', icon: 'ui:image', done: true },
-    { label: 'Escena 3', icon: 'ui:image', done: true },
-    { label: 'Escena 4', icon: 'ui:image', done: true },
+    { label: '1', icon: 'ui:image', done: true },
+    { label: '2', icon: 'ui:image', done: true },
+    { label: '3', icon: 'ui:image', done: true },
+    { label: '4', icon: 'ui:image', done: true },
   ],
-  output: { label: '4 fotos', icon: 'ui:images', done: true },
+  output: { label: 'Fotos', icon: 'ui:images', done: true },
 });
 
 // Lucide's "cpu" glyph (icons.mjs ui:cpu) for FLUX.2, which has no published mark; it takes the ink.
@@ -165,6 +169,8 @@ export default function Home() {
               <div className="hero__media span-6 start-7">
                 <img
                   src={asset('astronauta.jpg')}
+                  srcSet={photoSrcSet('astronauta')}
+                  sizes="(max-width: 639px) 342px, 628px"
                   alt="Lorenzo disfrazado de astronauta en Mar del Plata en enero"
                   width={768}
                   height={960}
@@ -194,9 +200,13 @@ export default function Home() {
                 </h2>
                 <div className="span-6 start-7 stack-4">
                   <p className="t-lead">
-                    Mientras busca en todas las tiendas del planeta (de mentira), avisa cosas como “84 tiendas
-                    revisadas” o “encontramos 14 vampiros en Quilmes”. Cada disfraz lleva a una búsqueda real de
-                    MercadoLibre.
+                    Busca en todas las tiendas del planeta (de mentira) y avisa cosas como “84 tiendas revisadas”.
+                    Cada disfraz lleva a una búsqueda real de MercadoLibre.
+                  </p>
+                  <p>
+                    <a className="link" href={REPO}>
+                      Ver el código
+                    </a>
                   </p>
                 </div>
               </div>
@@ -213,10 +223,11 @@ export default function Home() {
                     <img
                       className="shot"
                       src={asset('app-catalogo.png')}
+                      srcSet={shotSrcSet('app-catalogo')}
+                      sizes="(max-width: 1023px) 100vw, 1050px"
                       alt=""
                       width={1440}
                       height={900}
-                      loading="lazy"
                       data-source="client"
                       data-subject="the app's catalogue screen"
                     />
@@ -226,14 +237,14 @@ export default function Home() {
             </div>
             <div className="grid grid--top">
               <div className="span-5 stack-4">
-                <h3 className="t-h3">El buscador también crea disfraces</h3>
+                <h3>El buscador de la app también crea disfraces</h3>
                 <p className="t-lead">
                   Si buscás algo que no existe, Nova Lite traduce y modera el texto, la GPU genera la foto de
                   producto y el disfraz queda en Supabase para todos.
                 </p>
                 <p className="muted">
-                  Otros avisos de la búsqueda: “ignorando Temu por razones legales” y “Todo por $999.999 no
-                  contestó el teléfono”.
+                  Otros avisos de la búsqueda: “ignorando Temu por razones legales”, “encontramos 14 vampiros en
+                  Quilmes” y “Todo por $999.999 no contestó el teléfono”.
                 </p>
               </div>
               <div
@@ -246,10 +257,11 @@ export default function Home() {
                     <img
                       className="shot"
                       src={asset('app-home.png')}
+                      srcSet={shotSrcSet('app-home')}
+                      sizes="(max-width: 1023px) 100vw, 760px"
                       alt=""
                       width={1440}
                       height={900}
-                      loading="lazy"
                       data-source="client"
                       data-subject="the app's home screen with the search box"
                     />
@@ -276,7 +288,10 @@ export default function Home() {
               disfraz
             </h2>
             <div className="mo-gt__row">
-              <p className="t-lead">Cada foto de abajo salió de la app con una sola foto de frente.</p>
+              <p className="t-lead">
+                El carpincho en el subte en hora pico y las fotos de abajo salieron de la app con una sola foto de
+                frente.
+              </p>
             </div>
           </div>
         </section>
@@ -285,65 +300,63 @@ export default function Home() {
           <div className="wrap">
             <div className="section-head">
               <h2 id="galeria-h">
-                Fotos que salieron de la app. <span className="muted">Choripán, carpincho, gaucho y wifi caído.</span>
+                Fotos que salieron de la app. <span className="muted">Choripán, gaucho y wifi caído.</span>
               </h2>
             </div>
-            <div className="grid fill gallery">
+            <div className="grid gallery">
               {PHOTOS.map((p) => (
-                <figure key={p.file} className="frame frame--photo span-3">
-                  <img
-                    className="frame__img"
-                    src={asset(p.file)}
-                    alt={p.alt}
-                    width={768}
-                    height={960}
-                    loading="lazy"
-                    data-source="client"
-                    data-subject="a photograph generated by the app"
-                  />
-                </figure>
+                <img
+                  key={p.name}
+                  className="span-4"
+                  src={asset(`${p.name}.jpg`)}
+                  srcSet={photoSrcSet(p.name)}
+                  sizes="(max-width: 639px) 342px, 410px"
+                  alt={p.alt}
+                  width={768}
+                  height={960}
+                  data-source="client"
+                  data-subject="a photograph generated by the app"
+                />
               ))}
             </div>
           </div>
         </section>
 
-        <section className="section" id="pasos" aria-labelledby="pasos-h">
-          <div className="wrap">
-            <div className="grid grid--top fill">
-              <div className="span-5">
-                <div className="section-head">
-                  <h2 id="pasos-h">Cómo te disfraza, en 4 pasos</h2>
-                </div>
-                <ol className="steps">
-                  {STEPS.map((s, i) => (
-                    <li key={s.title}>
+        <section className="section g2m" id="pasos" aria-labelledby="pasos-h">
+          <div className="wrap grid grid--top">
+            <div className="span-5">
+              <div className="section-head">
+                <h2 id="pasos-h">Cómo te disfraza, en 4 pasos</h2>
+              </div>
+              <ol className="steps">
+                {STEPS.map((s, i) => (
+                  <li key={s.title}>
+                    <h3>
                       <span className="step-num" aria-hidden="true">
                         {i + 1}
                       </span>
-                      <div>
-                        <h3>{s.title}</h3>
-                        <p>{s.text}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-              <div className="frame frame--split frame--fill span-6 start-7">
-                <div className="dg" data-diagram={PIPELINE} />
-              </div>
+                      {s.title}
+                    </h3>
+                    <p>{s.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="frame frame--split span-6 start-7">
+              <div className="dg" data-diagram={PIPELINE} data-dg-still="" />
             </div>
           </div>
         </section>
 
-        <section className="section" id="stack" aria-labelledby="stack-h">
-          <div className="wrap">
-            <div className="section-head">
-              <h2 id="stack-h">
-                Stack y decisiones de la app. <span className="muted">Next.js en Vercel, Supabase y AWS.</span>
-              </h2>
-            </div>
-            <div className="grid grid--top fill">
-              <div className="faq span-5">
+        <section className="section g2m" id="stack" aria-labelledby="stack-h">
+          <div className="wrap grid grid--top">
+            <div className="span-5 stack-col">
+              <div className="section-head">
+                <h2 id="stack-h">
+                  Stack y decisiones de la app. <span className="muted">Next.js en Vercel, Supabase y AWS.</span>
+                </h2>
+              </div>
+              <div className="faq">
                 {DECISIONS.map((d) => (
                   <div key={d.title} className="faq__item">
                     <h3>{d.title}</h3>
@@ -351,7 +364,13 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <ul className="frame tools span-6 start-7" aria-label="Herramientas del proyecto">
+            </div>
+            <div
+              className="frame tools-frame span-6 start-7"
+              role="img"
+              aria-label={`Herramientas del proyecto: ${STACK.map((t) => t.name).join(', ')}`}
+            >
+              <ul className="tools">
                 {STACK.map((t) => (
                   <li key={t.name} className="tools__item">
                     {t.file ? (
@@ -366,7 +385,7 @@ export default function Home() {
                         />
                       </span>
                     ) : (
-                      <span className="ic-tile ic-tile--56 ic-tile--glyph">{cpuGlyph}</span>
+                      <span className="ic-tile ic-tile--56 ic-tile--accent">{cpuGlyph}</span>
                     )}
                     <span className="t-label">{t.name}</span>
                   </li>
@@ -397,7 +416,7 @@ export default function Home() {
                 </a>
                 <p className="footer__lede">Proyecto de portfolio de Lorenzo Graizzaro.</p>
               </div>
-              <div className="span-2 footer__col">
+              <div className="span-4 footer__col">
                 <h3>Página</h3>
                 <ul>
                   <li>
@@ -414,7 +433,7 @@ export default function Home() {
                   </li>
                 </ul>
               </div>
-              <div className="span-2 footer__col">
+              <div className="span-4 footer__col">
                 <h3>Enlaces</h3>
                 <ul>
                   <li>
