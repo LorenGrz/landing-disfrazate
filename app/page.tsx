@@ -292,6 +292,9 @@ export default function Home() {
                 El carpincho en el subte en hora pico y las fotos de abajo salieron de la app con una sola foto de
                 frente.
               </p>
+              <a className="link" href="#galeria">
+                Ver las fotos
+              </a>
             </div>
           </div>
         </section>

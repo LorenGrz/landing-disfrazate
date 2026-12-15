@@ -41,7 +41,15 @@
 .steps p { margin: 0; }
 /* the diagram's frame keeps its own height (the diagram fills it): never stretched past what it draws */
 #pasos > .wrap > .frame { --ratio: 92%; align-self: start; }
-@media (max-width: 639px) { #pasos > .wrap > .frame { --ratio: 125%; } }
+/* on a phone #pasos is two screens: the steps spread down the first, the diagram fills the second */
+@media (max-width: 639px) {
+  #pasos > .wrap > .frame { --ratio: 125%; align-self: stretch; }
+  #pasos > .wrap > .span-5 { display: flex; flex-direction: column; }
+  #pasos .steps { flex: 1 1 auto; align-content: space-between; }
+}
+
+/* #fotos on a phone: the statement at the top of the screen, its line and link at the foot */
+@media (max-width: 639px) { #fotos .mo-gt__row { margin-top: auto; } }
 
 /* #stack: the project's tools as real marks over their names */
 .tools-frame { padding: var(--s-7); }
