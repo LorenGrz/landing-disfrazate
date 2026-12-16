@@ -48,7 +48,7 @@ const DECISIONS = [
   },
   {
     title: 'Fotos con consentimiento',
-    text: 'Solo se guardan si aceptás los términos, van a un bucket privado y se borran a los 30 días del evento.',
+    text: 'Para generar hay que aceptar los términos: la foto y las imágenes van a un bucket privado y se borran dentro de los 30 días del evento.',
   },
 ];
 
@@ -200,7 +200,7 @@ export default function Home() {
                 </h2>
                 <div className="span-6 start-7 stack-4">
                   <p className="t-lead">
-                    Busca en todas las tiendas del planeta (de mentira) y avisa cosas como “84 tiendas revisadas”.
+                    Busca en todas las tiendas del planeta (de mentira) y avisa cosas como “1.284 tiendas revisadas”.
                     Cada disfraz lleva a una búsqueda real de MercadoLibre.
                   </p>
                   <p>
@@ -239,31 +239,27 @@ export default function Home() {
               <div className="span-5 stack-4">
                 <h3>El buscador de la app también crea disfraces</h3>
                 <p className="t-lead">
-                  Si buscás algo que no existe, Nova Lite traduce y modera el texto, la GPU genera la foto de
-                  producto y el disfraz queda en Supabase para todos.
-                </p>
-                <p className="muted">
-                  Otros avisos de la búsqueda: “ignorando Temu por razones legales”, “encontramos 14 vampiros en
-                  Quilmes” y “Todo por $999.999 no contestó el teléfono”.
+                  Si buscás algo que no existe, en los eventos Nova Lite traduce y modera el texto, la GPU genera
+                  la foto de producto y el disfraz queda en Supabase para todos.
                 </p>
               </div>
               <div
                 className="frame frame--split frame--lit frame--fill span-6 start-7"
                 role="img"
-                aria-label="La home de Disfrazate con el buscador de disfraces"
+                aria-label="El buscador de Disfrazate scrapeando un vampiro"
               >
                 <div className="stage stage--fade-br">
                   <div className="at-corner to-edge shot-slot shot-slot--corner">
                     <img
                       className="shot"
-                      src={asset('app-home.png')}
-                      srcSet={shotSrcSet('app-home')}
+                      src={asset('app-buscador.png')}
+                      srcSet={shotSrcSet('app-buscador')}
                       sizes="(max-width: 1023px) 100vw, 760px"
                       alt=""
                       width={1440}
                       height={900}
                       data-source="client"
-                      data-subject="the app's home screen with the search box"
+                      data-subject="the app's search box after a search"
                     />
                   </div>
                 </div>

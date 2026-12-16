@@ -47,8 +47,13 @@ Rediseño hecho con el skill `design-taste-frontend` el 2026-12-15. Tipo **softw
   (`magick x.jpg -resize 480x -strip -quality 78 x-480.jpg`).
 - Sin pies de foto: lo que decían quedó en los `alt` y en los títulos.
 - Las fotos de `public/` (`choripan`, `carpincho`, `astronauta`, `gaucho`, `wifi-caido`) son de
-  Lorenzo, generadas con la app el 2026-10-30. Las capturas `app-home.png` y `app-catalogo.png` son
-  de la app.
+  Lorenzo, generadas con la app el 2026-10-30. Las dos capturas son reales: `app-catalogo.png` (la
+  pantalla `/disfraces`, de la versión inicial) y `app-buscador.png` (el buscador de la home después de
+  buscar "vampiro", sacada de https://disfrazate.vercel.app el 2026-12-16 con puppeteer-core a
+  1440x900).
+- La landing muestra solo lo que la app tiene: cada texto sale del código de `LorenGrz/Disfrazate`
+  (60 disfraces en 8 categorías en `lib/catalog.ts`, 48 escenas y 6 estilos en `lib/scenes.ts`, los
+  avisos del buscador en `FakeScraper.tsx` y `Ticker.tsx`). Sin pantallas armadas en HTML.
 
 ### Por qué los scripts del kit van después de la hidratación
 
@@ -78,5 +83,7 @@ el diagrama del kit en `#pasos`, que no se puede editar:
 
 ## Última revisión
 
+2026-12-16: auditoría contra la app: captura real del buscador, textos del buscador y del
+consentimiento corregidos.
 2026-12-15: rediseño con taste-skill (antes: Tailwind, Archivo, cinta animada).
 2026-10-31: versión inicial.
