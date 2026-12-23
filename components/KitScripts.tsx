@@ -10,7 +10,6 @@ const SCRIPTS = [
   'assets/system.js',
   'assets/motion/motion.js',
   'assets/layout/layout.js',
-  'assets/diagrams/mount.js',
 ];
 
 let started = false;
