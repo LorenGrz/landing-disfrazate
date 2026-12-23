@@ -6,7 +6,8 @@
         close close-type; rhythm space; buttons arrow; mark wordmark (the client's own logo);
         lit ground sage; grounds none; effect gradient-mesh in the one [data-visual] frame (#catalogo);
         scene none
-  moments: giant-type-pass in #fotos (the statement: the photograph passes through the words)
+  moments: none. The giant-type-pass statement (#fotos), the pipeline diagram, the scraper and the stack
+           were removed on 2026-12-22 at Loren's request: the page tells only what the app does.
 */
 import Icon from '@/components/Icon';
 import Logo from '@/components/Logo';
@@ -22,76 +23,21 @@ const PHOTOS = [
 const photoSrcSet = (name: string): string => `${asset(`${name}-480.jpg`)} 480w, ${asset(`${name}.jpg`)} 768w`;
 const shotSrcSet = (name: string): string => `${asset(`${name}-800.jpg`)} 800w, ${asset(`${name}.png`)} 1440w`;
 
+// Each step is what the visitor does or gets in the app (lib/catalog.ts, lib/scenes.ts, the Probador).
 const STEPS = [
   {
-    title: 'Entrás con el código del evento',
-    text: 'Un portón con cookie firmada evita que cualquiera gaste GPU.',
+    title: 'Elegís un disfraz',
+    text: 'Del catálogo de 60 disfraces en 8 categorías, o desde la ficha de uno.',
   },
   {
-    title: 'Elegís un disfraz y te sacás una foto',
-    text: 'La foto se achica en el navegador y se manda con tu consentimiento.',
+    title: 'Te sacás una foto de frente',
+    text: 'Con la cámara del celular o con una foto que ya tengas.',
   },
   {
-    title: 'La app elige 4 escenas',
-    text: 'Prioriza las escenas que menos salieron hasta ahora.',
-  },
-  {
-    title: 'La GPU te disfraza',
-    text: 'Cuatro generaciones en paralelo con FLUX.2 klein 4B. Si una escena no te gusta, pedís otra.',
+    title: 'La app te devuelve 4 escenas',
+    text: 'Elegidas entre 48, cada una en uno de 6 estilos de foto. Si una no te gusta, pedís otra.',
   },
 ];
-
-const DECISIONS = [
-  {
-    title: 'La GPU de la app, a demanda',
-    text: 'El endpoint de SageMaker cobra por hora: se prende antes del evento y se apaga al terminar, con un runbook y una prueba de humo contra producción.',
-  },
-  {
-    title: 'Fotos con consentimiento',
-    text: 'Para generar hay que aceptar los términos: la foto y las imágenes van a un bucket privado y se borran dentro de los 30 días del evento.',
-  },
-];
-
-// The real marks come from `icons.mjs` (public/assets/icons); FLUX.2 has no published mark.
-const STACK = [
-  { name: 'Next.js 16', icon: 'nextjs', file: 'nextjs', cls: '' },
-  { name: 'React 19', icon: 'react', file: 'react', cls: '' },
-  { name: 'TypeScript', icon: 'typescript', file: 'typescript', cls: '' },
-  { name: 'Tailwind CSS 4', icon: 'tailwindcss', file: 'tailwindcss', cls: 'ic-land' },
-  { name: 'Supabase', icon: 'supabase', file: 'supabase', cls: '' },
-  { name: 'AWS SageMaker', icon: 'aws', file: 'aws', cls: 'ic-land' },
-  { name: 'FLUX.2 klein 4B', icon: '', file: '', cls: '' },
-  { name: 'Amazon Bedrock (Nova Lite)', icon: 'aws', file: 'aws', cls: 'ic-land' },
-  { name: 'Zod', icon: 'logos:zod', file: 'zod', cls: '' },
-  { name: 'Vitest', icon: 'vitest', file: 'vitest', cls: '' },
-  { name: 'Vercel', icon: 'vercel', file: 'vercel', cls: 'ic-ink' },
-];
-
-// The diagram card of #pasos (assets/diagrams, layout "lanes"): one photograph, one model, four scenes.
-// One-word captions: on a phone a lane's tile is about 44px wide and a longer caption runs past it.
-const PIPELINE = JSON.stringify({
-  layout: 'lanes',
-  curve: 'curve',
-  alt: 'Tu foto entra a FLUX.2 klein 4B, que genera cuatro escenas en paralelo y devuelve cuatro fotos.',
-  input: { label: 'Foto', icon: 'ui:camera' },
-  core: { label: 'FLUX.2 klein 4B', icon: 'ui:cpu' },
-  lanes: [
-    { label: '1', icon: 'ui:image', done: true },
-    { label: '2', icon: 'ui:image', done: true },
-    { label: '3', icon: 'ui:image', done: true },
-    { label: '4', icon: 'ui:image', done: true },
-  ],
-  output: { label: 'Fotos', icon: 'ui:images', done: true },
-});
-
-// Lucide's "cpu" glyph (icons.mjs ui:cpu) for FLUX.2, which has no published mark; it takes the ink.
-const cpuGlyph = (
-  <svg className="ic ic-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 20v2m0-20v2m5 16v2m0-20v2M2 12h2m-2 5h2M2 7h2m16 5h2m-2 5h2M20 7h2M7 20v2M7 2v2" />
-    <rect width="16" height="16" x="4" y="4" rx="2" />
-    <rect width="8" height="8" x="8" y="8" rx="1" />
-  </svg>
-);
 
 const arrow = (
   <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
@@ -113,8 +59,8 @@ export default function Home() {
           </a>
           <nav className="nav__links" aria-label="Principal">
             <div className="nav__item">
-              <a className="nav__link" href="#catalogo">
-                Catálogo
+              <a className="nav__link" href="#pasos">
+                Pasos
               </a>
             </div>
             <div className="nav__item">
@@ -123,13 +69,8 @@ export default function Home() {
               </a>
             </div>
             <div className="nav__item">
-              <a className="nav__link" href="#pasos">
-                Pasos
-              </a>
-            </div>
-            <div className="nav__item">
-              <a className="nav__link" href="#stack">
-                Stack
+              <a className="nav__link" href="#catalogo">
+                Catálogo
               </a>
             </div>
           </nav>
@@ -153,8 +94,8 @@ export default function Home() {
               <div className="hero__text span-5">
                 <h1 id="hero-h">App de Halloween que te disfraza con IA</h1>
                 <p className="hero__lead">
-                  Elegís un disfraz, te sacás una foto de frente y la app te devuelve cuatro escenas absurdas
-                  con tu cara.
+                  Elegís un disfraz, te sacás una foto de frente y la app te devuelve cuatro escenas absurdas con tu
+                  cara.
                 </p>
                 <div className="btn-row">
                   <a className="btn btn--primary" href={APP}>
@@ -191,107 +132,38 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section g2" id="catalogo" aria-labelledby="catalogo-h">
-          <div className="wrap">
-            <div className="group">
-              <div className="grid grid--top head-row">
-                <h2 id="catalogo-h" className="span-5">
-                  Catálogo de 60 disfraces en 8 categorías. <span className="muted">Más los que crean los usuarios.</span>
-                </h2>
-                <div className="span-6 start-7 stack-4">
-                  <p className="t-lead">
-                    Busca en todas las tiendas del planeta (de mentira) y avisa cosas como “1.284 tiendas revisadas”.
-                    Cada disfraz lleva a una búsqueda real de MercadoLibre.
-                  </p>
-                  <p>
-                    <a className="link" href={REPO}>
-                      Ver el código
-                    </a>
-                  </p>
-                </div>
+        <section className="section" id="pasos" aria-labelledby="pasos-h">
+          <div className="wrap grid fill">
+            <div className="span-5 pasos-col">
+              <div className="section-head">
+                <h2 id="pasos-h">Cómo te disfraza, en 3 pasos</h2>
               </div>
-              <div
-                className="frame frame--shot fill"
-                data-visual=""
-                data-fx="gradient-mesh"
-                data-fx-seed="41"
-                role="img"
-                aria-label="El catálogo de Disfrazate: la grilla de disfraces con sus precios y las categorías"
-              >
-                <div className="stage stage--fade-b">
-                  <div className="at-rise to-edge shot-slot">
-                    <img
-                      className="shot"
-                      src={asset('app-catalogo.png')}
-                      srcSet={shotSrcSet('app-catalogo')}
-                      sizes="(max-width: 1023px) 100vw, 1050px"
-                      alt=""
-                      width={1440}
-                      height={900}
-                      data-source="client"
-                      data-subject="the app's catalogue screen"
-                    />
-                  </div>
-                </div>
-              </div>
+              <ol className="steps">
+                {STEPS.map((s, i) => (
+                  <li key={s.title}>
+                    <h3>
+                      <span className="step-num" aria-hidden="true">
+                        {i + 1}
+                      </span>
+                      {s.title}
+                    </h3>
+                    <p>{s.text}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <div className="grid grid--top">
-              <div className="span-5 stack-4">
-                <h3>El buscador de la app también crea disfraces</h3>
-                <p className="t-lead">
-                  Si buscás algo que no existe, en los eventos Nova Lite traduce y modera el texto, la GPU genera
-                  la foto de producto y el disfraz queda en Supabase para todos.
-                </p>
-              </div>
-              <div
-                className="frame frame--split frame--lit frame--fill span-6 start-7"
-                role="img"
-                aria-label="El buscador de Disfrazate scrapeando un vampiro"
-              >
-                <div className="stage stage--fade-br">
-                  <div className="at-corner to-edge shot-slot shot-slot--corner">
-                    <img
-                      className="shot"
-                      src={asset('app-buscador.png')}
-                      srcSet={shotSrcSet('app-buscador')}
-                      sizes="(max-width: 1023px) 100vw, 760px"
-                      alt=""
-                      width={1440}
-                      height={900}
-                      data-source="client"
-                      data-subject="the app's search box after a search"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section
-          className="section"
-          id="fotos"
-          data-moment="giant-type-pass"
-          data-moment-opts={JSON.stringify({ image: asset('carpincho.jpg'), travel: 60 })}
-          aria-labelledby="fotos-h"
-        >
-          <div className="wrap">
-            <h2 id="fotos-h" className="mo-gt__type">
-              Una foto,
-              <br />
-              cualquier
-              <br />
-              disfraz
-            </h2>
-            <div className="mo-gt__row">
-              <p className="t-lead">
-                El carpincho en el subte en hora pico y las fotos de abajo salieron de la app con una sola foto de
-                frente.
-              </p>
-              <a className="link" href="#galeria">
-                Ver las fotos
-              </a>
-            </div>
+            <img
+              className="pasos-photo span-6 start-7"
+              src={asset('carpincho.jpg')}
+              srcSet={photoSrcSet('carpincho')}
+              sizes="(max-width: 639px) 342px, 628px"
+              alt="Lorenzo disfrazado de carpincho en el subte en hora pico"
+              width={768}
+              height={960}
+              loading="lazy"
+              data-source="client"
+              data-subject="a photograph generated by the app"
+            />
           </div>
         </section>
 
@@ -321,75 +193,46 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section g2m" id="pasos" aria-labelledby="pasos-h">
-          <div className="wrap grid grid--top">
-            <div className="span-5">
-              <div className="section-head">
-                <h2 id="pasos-h">Cómo te disfraza, en 4 pasos</h2>
-              </div>
-              <ol className="steps">
-                {STEPS.map((s, i) => (
-                  <li key={s.title}>
-                    <h3>
-                      <span className="step-num" aria-hidden="true">
-                        {i + 1}
-                      </span>
-                      {s.title}
-                    </h3>
-                    <p>{s.text}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className="frame frame--split span-6 start-7">
-              <div className="dg" data-diagram={PIPELINE} data-dg-still="" />
-            </div>
-          </div>
-        </section>
-
-        <section className="section g2m" id="stack" aria-labelledby="stack-h">
-          <div className="wrap grid grid--top">
-            <div className="span-5 stack-col">
-              <div className="section-head">
-                <h2 id="stack-h">
-                  Stack y decisiones de la app. <span className="muted">Next.js en Vercel, Supabase y AWS.</span>
-                </h2>
-              </div>
-              <div className="faq">
-                {DECISIONS.map((d) => (
-                  <div key={d.title} className="faq__item">
-                    <h3>{d.title}</h3>
-                    <p>{d.text}</p>
-                  </div>
-                ))}
+        <section className="section" id="catalogo" aria-labelledby="catalogo-h">
+          <div className="wrap">
+            <div className="grid grid--top head-row">
+              <h2 id="catalogo-h" className="span-5">
+                Catálogo de 60 disfraces en 8 categorías
+              </h2>
+              <div className="span-6 start-7 stack-4">
+                <p className="t-lead">
+                  Cada disfraz tiene su ficha y un link a una búsqueda real de MercadoLibre para comprarlo.
+                </p>
+                <p>
+                  <a className="link" href={REPO}>
+                    Ver el código
+                  </a>
+                </p>
               </div>
             </div>
             <div
-              className="frame tools-frame span-6 start-7"
+              className="frame frame--shot fill"
+              data-visual=""
+              data-fx="gradient-mesh"
+              data-fx-seed="41"
               role="img"
-              aria-label={`Herramientas del proyecto: ${STACK.map((t) => t.name).join(', ')}`}
+              aria-label="El catálogo de Disfrazate: la grilla de disfraces con sus precios y las categorías"
             >
-              <ul className="tools">
-                {STACK.map((t) => (
-                  <li key={t.name} className="tools__item">
-                    {t.file ? (
-                      <span className="ic-tile ic-tile--56">
-                        <img
-                          className={`ic ${t.cls}`.trim()}
-                          data-icon={t.icon}
-                          src={asset(`assets/icons/${t.file}.svg`)}
-                          alt=""
-                          width={40}
-                          height={40}
-                        />
-                      </span>
-                    ) : (
-                      <span className="ic-tile ic-tile--56 ic-tile--accent">{cpuGlyph}</span>
-                    )}
-                    <span className="t-label">{t.name}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="stage stage--fade-b">
+                <div className="at-rise to-edge shot-slot">
+                  <img
+                    className="shot"
+                    src={asset('app-catalogo.png')}
+                    srcSet={shotSrcSet('app-catalogo')}
+                    sizes="(max-width: 1023px) 100vw, 1050px"
+                    alt=""
+                    width={1440}
+                    height={900}
+                    data-source="client"
+                    data-subject="the app's catalogue screen"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -419,16 +262,13 @@ export default function Home() {
                 <h3>Página</h3>
                 <ul>
                   <li>
-                    <a href="#catalogo">Catálogo</a>
+                    <a href="#pasos">Pasos</a>
                   </li>
                   <li>
                     <a href="#galeria">Fotos</a>
                   </li>
                   <li>
-                    <a href="#pasos">Pasos</a>
-                  </li>
-                  <li>
-                    <a href="#stack">Stack</a>
+                    <a href="#catalogo">Catálogo</a>
                   </li>
                 </ul>
               </div>

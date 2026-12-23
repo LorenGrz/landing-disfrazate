@@ -43,20 +43,17 @@ const ROOT_TOKENS = `:root {
   --ly-scale: 0.98;
 }`;
 
-// The hero's entrance (motion.md) and the moments' guard, set before the first paint.
+// The hero's entrance (motion.md), set before the first paint.
 const ENTER =
   "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)";
-const MOMENTS_GUARD =
-  "document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)";
 
-// The kit's stylesheets in the starter's order, then the fragments' and diagrams' own, then the page's.
+// The kit's stylesheets in the starter's order, then the fragments' own, then the page's.
 const KIT_CSS = [
   'assets/system.css',
   'assets/ui/cards.css',
   'assets/motion/motion.css',
   'assets/backgrounds/backgrounds.css',
   'assets/layout/layout.css',
-  'assets/icons/icon.css',
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -90,14 +87,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         ))}
         <style dangerouslySetInnerHTML={{ __html: ROOT_TOKENS }} />
         <link rel="stylesheet" href={asset('assets/ui/base.css')} />
-        <link rel="stylesheet" href={asset('assets/diagrams/diagram.css')} />
         <link rel="stylesheet" href={asset('page.css')} />
         <script dangerouslySetInnerHTML={{ __html: ENTER }} />
         <script src={asset('assets/backgrounds/backgrounds.js')} />
-        <script dangerouslySetInnerHTML={{ __html: MOMENTS_GUARD }} />
-        <link rel="modulepreload" href={asset('assets/moments/moments.js')} />
-        <link rel="modulepreload" href={asset('assets/moments/lib.js')} />
-        <link rel="modulepreload" href={asset('assets/moments/giant-type-pass/moment.js')} />
       </head>
       <body suppressHydrationWarning>
         {children}
